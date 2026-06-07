@@ -1,0 +1,103 @@
+
+###########################
+### Lista de comandos
+###########################
+
+- Iniciar repositório na pasta
+	git init
+
+- Conectar ao repositório remoto
+	git remote add origin https://github.com/SEU_USUARIO/NOME_REPO.git
+
+- Adicionar arquivos a staging
+	git add .
+
+- Commit
+	git commit -m "Texto para commit"
+
+- Fazer push (subir commit para git)
+	git push origin master
+
+- Clonar repositório
+	git clone https://github.com/SEU_USUARIO/NOME_REPO.git
+
+- Fazer pull do repositório remoto para o local
+	git pull origin master
+
+- Autenticação
+	git config --global user.name "Seu Nome"
+	git config --global user.email "seu@email.com"
+
+- Verificar status
+	git status
+
+- Verificar branch
+	git branch
+
+###########################
+### .gitignore - Problems
+###########################
+
+git rm -r --cached .
+git add .
+
+- Validar se arquivo está sendo ignorado (sem retorno → erro)
+	git check-ignore -v path/fila_name
+	
+- Local do .gitignore
+	Get-Item .gitignore
+	
+- Conteúdo HEX
+	Format-Hex -Path .gitignore
+	
+- UTF-16 vs UTF-8: o correto é UTF-8
+	Get-Content .gitignore | Out-File -Encoding UTF8 .gitignore_temp
+	Move-Item -Force .gitignore_temp .gitignore
+
+###########################
+### Conectar via SSH
+###########################
+
+- Tipos de chaves:
+	ed25519: mais moderna
+	rsa: legado
+
+##### Linux/Ubuntu
+
+- Gerar chave pública privada na EC2
+	ssh-keygen -t rsa -b 4096
+	ssh-keygen -t ed25519
+
+- Ler chave para copiar (copiar a pública)
+	- Pública
+		cat ~/.ssh/id_ed25519.pub
+	- Privada
+		cat ~/.ssh/id_ed25519
+
+- Colocar a chave ssh no Github
+
+- Testar conexão (usar endereço Github da empresa)
+	ssh -T git@github.com
+
+- Chave específica e recomendada para identificação (chave RSA e ED25519)
+	ssh-keygen -t ed25519 -C "seuemail@exemplo.com"
+	ssh-keygen -t rsa -b 4096 -C "seuemail@exemplo.com"
+	
+##### Windows
+
+- Gerar chave pública privada Local/Windows
+	ssh-keygen -t ed25519 -C "seuemail@exemplo.com"
+
+- Ler chave para copiar (copiar a pública)
+	- Pública
+		- CMD
+			type %USERPROFILE%\.ssh\id_ed25519.pub
+		- Powershell
+			type $env:USERPROFILE\.ssh\id_ed25519.pub
+	- Privada
+		- CMD
+			type %USERPROFILE%\.ssh\id_ed25519
+		- Powershell
+			type $env:USERPROFILE\.ssh\id_ed25519
+			
+			
