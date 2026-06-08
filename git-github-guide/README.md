@@ -5,9 +5,12 @@ Este guia reúne os principais comandos e conceitos básicos de Git e GitHub par
 ## 1. Configuração inicial
 
 1. Configure seu nome e e-mail no Git:
-   - `git config --global user.name "Seu Nome"`
-   - `git config --global user.email "seu@email.com"`
-
+```bash
+git config --global user.name "Seu Nome"
+```
+```bash
+git config --global user.email "seu@email.com"
+```
 2. Crie um repositório local em uma pasta:
    - `git init`
 
