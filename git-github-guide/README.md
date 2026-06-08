@@ -12,47 +12,69 @@ git config --global user.name "Seu Nome"
 git config --global user.email "seu@email.com"
 ```
 2. Crie um repositório local em uma pasta:
-   - `git init`
+```bash
+git init
+```
 
 3. Conecte seu repositório local a um repositório remoto no GitHub:
-   - `git remote add origin https://github.com/SEU_USUARIO/NOME_REPO.git`
+```bash
+git remote add origin https://github.com/SEU_USUARIO/NOME_REPO.git
+```
 
 ## 2. Fluxo básico de uso
 
 1. Verifique o estado dos arquivos do repositório:
-   - `git status`
+```bash
+git status
+```
 
 2. Adicione arquivos à área de staging (preparar para commit):
-   - `git add .`
+```bash
+git add .
+```
 
 3. Faça um commit com uma mensagem clara:
-   - `git commit -m "Texto para commit"`
+```bash
+git commit -m "Texto para commit"
+```
 
 4. Envie suas alterações para o repositório remoto:
-   - `git push origin master`
+```bash
+git push origin master
+```
 
 > Observação: o branch principal pode ser `master` ou `main` dependendo do repositório. Use o nome correto do branch remoto.
 
 ## 3. Trabalhando com repositórios remotos
 
-- Clonar um repositório do GitHub para sua máquina:
-  - `git clone https://github.com/SEU_USUARIO/NOME_REPO.git`
+Clonar um repositório do GitHub para sua máquina:
+```bash
+git clone https://github.com/SEU_USUARIO/NOME_REPO.git
+```
 
-- Trazer alterações do remoto para sua cópia local:
-  - `git pull origin master`
+Trazer alterações do remoto para sua cópia local:
+```bash
+git pull origin master
+```
 
-- Verificar as branches locais:
-  - `git branch`
+Verificar as branches locais:
+```bash
+git branch
+```
 
 ## 4. .gitignore e problemas comuns
 
 O arquivo `.gitignore` define quais arquivos o Git deve ignorar. Se você alterar o `.gitignore` e precisar remover arquivos que já estão versionados, use:
 
-- `git rm -r --cached .`
-- `git add .`
+```bash
+git rm -r --cached .
+git add .
+```
 
 Para validar se um arquivo está sendo ignorado:
-- `git check-ignore -v path/file_name`
+```bash
+git check-ignore -v path/file_name
+```
 
 ### Dicas para `.gitignore`
 
@@ -67,28 +89,40 @@ Usar SSH é uma maneira segura e prática de se conectar ao GitHub sem precisar 
 
 ### Gerar chaves SSH
 
-- Para chaves modernas, use `ed25519`:
-  - `ssh-keygen -t ed25519 -C "seuemail@exemplo.com"`
+Para chaves modernas, use `ed25519`:
+```bash
+ssh-keygen -t ed25519 -C "seuemail@exemplo.com"
+```
 
-- Para compatibilidade antiga, use `rsa`:
-  - `ssh-keygen -t rsa -b 4096 -C "seuemail@exemplo.com"`
+Para compatibilidade antiga, use `rsa`:
+```bash
+ssh-keygen -t rsa -b 4096 -C "seuemail@exemplo.com"
+```
 
 ### Copiar a chave pública
 
-- No Linux/macOS:
-  - `cat ~/.ssh/id_ed25519.pub`
+No Linux/macOS:
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
 
-- No Windows CMD:
-  - `type %USERPROFILE%\.ssh\id_ed25519.pub`
+No Windows CMD:
+```bash
+type %USERPROFILE%\.ssh\id_ed25519.pub
+```
 
-- No PowerShell:
-  - `type $env:USERPROFILE\.ssh\id_ed25519.pub`
+No PowerShell:
+```bash
+type $env:USERPROFILE\.ssh\id_ed25519.pub
+```
 
 > Não compartilhe sua chave privada. Ela fica em `~/.ssh/id_ed25519`.
 
 ### Testar a conexão SSH com o GitHub
 
-- `ssh -T git@github.com`
+```bash
+ssh -T git@github.com
+```
 
 ### Passos para usar SSH no GitHub
 
@@ -99,15 +133,50 @@ Usar SSH é uma maneira segura e prática de se conectar ao GitHub sem precisar 
 
 ## 6. Resumo de comandos principais
 
-- `git init` — iniciar repositório local
-- `git remote add origin <URL>` — conectar ao remoto
-- `git add .` — preparar arquivos para commit
-- `git commit -m "mensagem"` — criar commit
-- `git push origin master` — enviar alterações para o remoto
-- `git pull origin master` — buscar atualizações do remoto
-- `git status` — ver status atual
-- `git branch` — listar branches
-- `git clone <URL>` — clonar repositório
+Iniciar repositório local.
+```bash
+git init
+```
+
+Conectar ao remoto.
+```bash
+git remote add origin <URL>
+```
+
+Preparar arquivos para commit.
+```bash
+git add .
+```
+
+Criar commit.
+```bash
+git commit -m "mensagem"
+```
+
+Enviar alterações para o remoto.
+```bash
+git push origin master
+```
+
+Buscar atualizações do remoto.
+```bash
+git pull origin master
+```
+
+Ver status atual.
+```bash
+git status
+```
+
+Listar branches.
+```bash
+git branch
+```
+
+Clonar repositório.
+```bash
+git clone <URL>
+```
 
 ## 7. Recomendações para iniciantes
 
