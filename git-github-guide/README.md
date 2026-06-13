@@ -131,6 +131,45 @@ ssh -T git@github.com
 3. Cole essa chave nas configurações de SSH keys do GitHub.
 4. Teste a conexão com `ssh -T git@github.com`.
 
+### Gerenciando múltiplas chaves
+
+Para utilizar múltiplas chaves, criar o seguinte arquivo:
+
+No Linux:
+```bash
+~/.ssh/config
+```
+
+No Windows:
+```bash
+%USERPROFILE%\.ssh\config
+```
+
+Dentro do arquivo `config`, as chaves podem ser organizadas da seguinte forma:
+
+```
+# Conta Corporativa
+Host github.com-empresa
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_empresa
+
+# Conta Pessoal
+Host github.com-pessoal
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_pessoal
+```
+
+Para clonar o repositório utilizando a chave desejada, devemos obter o endereço SSH do repositório (Ex.: `git@github.com:user/repo.git` ou `git@github.com:org/repo.git`) e substituir o Host `git@github.com` pelo nome definido no arquivo `config`.
+
+Exemplo com o Host `github.com-empresa`:
+
+```
+git clone git@github.com-empresa:org/repo.git
+```
+
+
 ## 6. Resumo de comandos principais
 
 Iniciar repositório local.
