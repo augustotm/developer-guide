@@ -99,6 +99,18 @@ Para compatibilidade antiga, use `rsa`:
 ssh-keygen -t rsa -b 4096 -C "seuemail@exemplo.com"
 ```
 
+Quando o terminal perguntar onde salvar ("*Enter file in which to save the key*"), não dê apenas Enter. Digite o caminho completo mudando o nome final:
+
+No Linux/macOS:
+```bash
+/home/ubuntu/.ssh/id_ed25519_empresa
+```
+
+No Windows CMD:
+```bash
+C:\Users\SeuUsuario\.ssh\id_ed25519_empresa
+```
+
 ### Copiar a chave pública
 
 No Linux/macOS:
